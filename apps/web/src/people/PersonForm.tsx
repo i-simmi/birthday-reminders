@@ -7,6 +7,7 @@ import { useToast } from "../app/toasts.tsx";
 import { Avatar } from "../components/Avatar.tsx";
 import { Dialog } from "../components/Dialog.tsx";
 import { TagInput } from "../components/TagInput.tsx";
+import { AvatarCropper } from "./AvatarCropper.tsx";
 import { MONTHS } from "./format.ts";
 import { AVATAR_COLORS, type Avatar as AvatarData, MAX_REMIND_DAYS, type Person } from "./schema.ts";
 
@@ -43,6 +44,13 @@ export function PersonForm({ person, onClose }: { person?: Person | undefined; o
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
   const [failedAttempts, setFailedAttempts] = useState(0);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  // Going back from a photo to initials restores the colour that was there before.
+  const [initialsColor, setInitialsColor] = useState(
+    avatar.kind === "initials"
+      ? avatar.color
+      : (AVATAR_COLORS[people.length % AVATAR_COLORS.length] ?? "teal"),
+  );
   const formRef = useRef<HTMLFormElement>(null);
 
   // After a refused submit, focus lands on the first field with a problem, where its message is read
@@ -106,27 +114,70 @@ export function PersonForm({ person, onClose }: { person?: Person | undefined; o
           void handleSubmit(event);
         }}
       >
-        <div className="form__avatar">
-          <Avatar name={name || "?"} avatar={avatar} size={72} />
-          <fieldset className="swatches">
-            <legend className="field__label">Avatar colour</legend>
-            <div className="swatches__row">
-              {AVATAR_COLORS.map((color) => (
-                <label key={color} className={`swatch avatar--${color}`}>
+        {photoFile ? (
+          <AvatarCropper
+            file={photoFile}
+            onCancel={() => {
+              setPhotoFile(null);
+            }}
+            onDone={(dataUrl) => {
+              setAvatar({ kind: "photo", dataUrl });
+              setPhotoFile(null);
+            }}
+          />
+        ) : (
+          <div className="form__avatar">
+            <Avatar name={name || "?"} avatar={avatar} size={72} />
+            <div className="form__avatar-choices">
+              {avatar.kind === "initials" && (
+                <fieldset className="swatches">
+                  <legend className="field__label">Avatar colour</legend>
+                  <div className="swatches__row">
+                    {AVATAR_COLORS.map((color) => (
+                      <label key={color} className={`swatch avatar--${color}`}>
+                        <input
+                          type="radio"
+                          name={`${id}-color`}
+                          checked={avatar.color === color}
+                          onChange={() => {
+                            setInitialsColor(color);
+                            setAvatar({ kind: "initials", color });
+                          }}
+                        />
+                        <span className="visually-hidden">{color}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              <div className="form__avatar-buttons">
+                <label className="btn btn--small file-button">
                   <input
-                    type="radio"
-                    name={`${id}-color`}
-                    checked={avatar.kind === "initials" && avatar.color === color}
-                    onChange={() => {
-                      setAvatar({ kind: "initials", color });
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="visually-hidden"
+                    onChange={(event) => {
+                      setPhotoFile(event.target.files?.[0] ?? null);
+                      event.target.value = "";
                     }}
                   />
-                  <span className="visually-hidden">{color}</span>
+                  {avatar.kind === "photo" ? "Change photo" : "Use a photo"}
                 </label>
-              ))}
+                {avatar.kind === "photo" && (
+                  <button
+                    type="button"
+                    className="btn btn--small"
+                    onClick={() => {
+                      setAvatar({ kind: "initials", color: initialsColor });
+                    }}
+                  >
+                    Use initials
+                  </button>
+                )}
+              </div>
             </div>
-          </fieldset>
-        </div>
+          </div>
+        )}
 
         <div className="field">
           <label className="field__label" htmlFor={`${id}-name`}>

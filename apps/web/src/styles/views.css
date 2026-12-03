@@ -319,3 +319,64 @@
   align-items: center;
   gap: var(--space-4);
 }
+
+.form__avatar-choices {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form__avatar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.file-button:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cropper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.cropper__preview {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--sunken);
+  cursor: grab;
+  touch-action: none;
+}
+
+.cropper__preview:active {
+  cursor: grabbing;
+}
+
+.cropper__controls {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 14rem;
+}
+
+.cropper__slider {
+  display: grid;
+  gap: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cropper__slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.cropper__actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
