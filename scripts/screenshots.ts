@@ -57,11 +57,11 @@ async function saveWebp(converter: Page, png: Buffer, name: string) {
   process.stdout.write(`wrote ${name}.webp\n`);
 }
 
-async function openApp(browser: Browser, viewport: typeof DESKTOP, theme: "light" | "dark") {
+async function openApp(browser: Browser, viewport: typeof DESKTOP, theme: "light" | "dark", scale = 1) {
   const context = await browser.newContext({
     viewport,
     colorScheme: theme,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: scale,
     permissions: ["notifications"],
   });
   const page = await context.newPage();
@@ -98,10 +98,10 @@ try {
   for (const theme of ["light", "dark"] as const) {
     const page = await openApp(browser, DESKTOP, theme);
 
-    // The confetti is caught mid-flight, about half a second after the page opens.
+    // The confetti is caught on its way down, once it has cleared the headline.
     await page.goto(`${BASE}/`);
     await page.getByRole("heading", { name: /turns 30 today/ }).waitFor();
-    await settle(page, 650);
+    await settle(page, 1200);
     await shot(page, `today-${theme}`);
 
     await writeGreetings(page);
@@ -152,10 +152,14 @@ try {
     await page.context().close();
   }
 
-  const phone = await openApp(browser, PHONE, "light");
+  // Twice the pixels, so the narrow phone shots stay sharp in the README.
+  const phone = await openApp(browser, PHONE, "light", 2);
   await phone.goto(`${BASE}/`);
   await phone.getByRole("heading", { name: /turns 30 today/ }).waitFor();
-  await settle(phone, 650);
+  // A fresh burst from the button gives a known start, so the shot lands after it clears the card.
+  await settle(phone, 2600);
+  await phone.getByRole("button", { name: "Celebrate again" }).click();
+  await settle(phone, 1500);
   await shot(phone, "today-phone");
   await phone.goto(`${BASE}/upcoming`);
   await settle(phone);
