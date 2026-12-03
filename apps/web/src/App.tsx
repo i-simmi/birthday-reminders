@@ -1,10 +1,11 @@
-import { AppDataProvider } from "./app/data.tsx";
+import { AppDataProvider, useAppData } from "./app/data.tsx";
 import { PersonEditorProvider } from "./app/editor.tsx";
 import { Link, useRoute } from "./app/router.tsx";
 import { Shell } from "./app/Shell.tsx";
 import { ToastProvider } from "./app/toasts.tsx";
 import { EmptyState } from "./components/EmptyState.tsx";
 import { PeopleView } from "./views/PeopleView.tsx";
+import { PersonView } from "./views/PersonView.tsx";
 
 function NotFound() {
   return (
@@ -29,7 +30,17 @@ function NotFound() {
 
 function CurrentView() {
   const route = useRoute();
+  const { people } = useAppData();
   switch (route.view) {
+    case "person": {
+      const person = people.find((candidate) => candidate.id === route.id);
+      if (!person) break;
+      return (
+        <Shell title={person.name}>
+          <PersonView person={person} />
+        </Shell>
+      );
+    }
     case "today":
     case "people":
       return (
@@ -38,12 +49,13 @@ function CurrentView() {
         </Shell>
       );
     default:
-      return (
-        <Shell title="Page not found">
-          <NotFound />
-        </Shell>
-      );
+      break;
   }
+  return (
+    <Shell title="Page not found">
+      <NotFound />
+    </Shell>
+  );
 }
 
 export default function App({ databaseName }: { databaseName?: string }) {

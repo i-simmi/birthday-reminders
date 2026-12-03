@@ -7,6 +7,7 @@ import {
   nextOccurrence,
 } from "@birthday/dates";
 import { useState } from "react";
+import { Link, personPath } from "../app/router.tsx";
 import { Avatar } from "../components/Avatar.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { formatBirthday, formatDaysUntil, formatTurning } from "./format.ts";
@@ -53,7 +54,11 @@ export function PersonCard({
         <div className="person-card__top">
           <Avatar name={person.name} avatar={person.avatar} size={64} />
           <div>
-            <h3>{person.name}</h3>
+            <h3>
+              <Link href={personPath(person.id)} className="person-card__link">
+                {person.name}
+              </Link>
+            </h3>
             <p className="muted">{formatBirthday(person.birthday, settings.dateFormat)}</p>
           </div>
         </div>
