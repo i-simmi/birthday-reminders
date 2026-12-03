@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayOfWeek, daysBetween, isLeapYear, monthGrid, toIsoDate, todayIn } from "../src/index.ts";
+import {
+  addDays,
+  addMonths,
+  dayOfWeek,
+  daysBetween,
+  isLeapYear,
+  monthGrid,
+  toIsoDate,
+  todayIn,
+} from "../src/index.ts";
 
 const d = (year: number, month: number, day: number) => ({ year, month, day });
 
@@ -81,5 +90,19 @@ describe("month grid", () => {
 
   it("needs six rows for a 31-day month that starts late in the week", () => {
     expect(monthGrid(2026, 8, 1)).toHaveLength(6);
+  });
+});
+
+describe("adding months", () => {
+  it.each([
+    { from: d(2026, 12, 4), months: 1, to: d(2027, 1, 4) },
+    { from: d(2026, 1, 15), months: -1, to: d(2025, 12, 15) },
+    { from: d(2026, 1, 31), months: 1, to: d(2026, 2, 28) },
+    { from: d(2028, 1, 31), months: 1, to: d(2028, 2, 29) },
+    { from: d(2028, 2, 29), months: 12, to: d(2029, 2, 28) },
+    { from: d(2026, 5, 31), months: -15, to: d(2025, 2, 28) },
+    { from: d(2026, 3, 10), months: 0, to: d(2026, 3, 10) },
+  ])("$from.year-$from.month-$from.day plus $months", ({ from, months, to }) => {
+    expect(addMonths(from, months)).toEqual(to);
   });
 });

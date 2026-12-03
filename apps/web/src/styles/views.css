@@ -727,3 +727,149 @@
     min-width: 3.4rem;
   }
 }
+
+/* Calendar */
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.calendar-nav__title {
+  min-width: 11rem;
+  text-align: center;
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.calendar th {
+  padding: var(--space-2) 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.calendar td {
+  padding: 0;
+}
+
+.calendar__day {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  width: 100%;
+  min-height: clamp(3.4rem, 9vw, 6rem);
+  padding: var(--space-2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color var(--duration),
+    transform var(--duration) var(--ease-out);
+}
+
+.calendar__day:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.calendar__day[data-outside="true"] {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.calendar__number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.calendar__day[data-today="true"] .calendar__number {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+[aria-selected="true"] > .calendar__day {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.calendar__faces {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+}
+
+.calendar__faces .avatar + .avatar {
+  margin-left: -8px;
+}
+
+.calendar__faces .avatar {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.calendar__more {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .calendar {
+    border-spacing: 2px;
+  }
+
+  .calendar__day {
+    padding: 4px;
+    justify-items: center;
+  }
+
+  /* On a phone a day cell is too narrow for faces; a dot says "someone has a birthday". */
+  .calendar__faces .avatar,
+  .calendar__more {
+    display: none;
+  }
+
+  .calendar__faces:has(.avatar)::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .calendar__faces {
+    min-height: 10px;
+    width: 100%;
+  }
+}
+
+.day-panel {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}

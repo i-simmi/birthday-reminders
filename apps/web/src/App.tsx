@@ -4,6 +4,7 @@ import { Link, useRoute } from "./app/router.tsx";
 import { Shell } from "./app/Shell.tsx";
 import { ToastProvider } from "./app/toasts.tsx";
 import { EmptyState } from "./components/EmptyState.tsx";
+import { CalendarView } from "./views/CalendarView.tsx";
 import { PeopleView } from "./views/PeopleView.tsx";
 import { PersonView } from "./views/PersonView.tsx";
 import { TodayView } from "./views/TodayView.tsx";
@@ -53,6 +54,12 @@ function CurrentView() {
       return (
         <Shell title="Upcoming">
           <UpcomingView />
+        </Shell>
+      );
+    case "calendar":
+      return (
+        <Shell title="Calendar">
+          <CalendarView />
         </Shell>
       );
     case "people":

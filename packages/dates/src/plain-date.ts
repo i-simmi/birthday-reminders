@@ -88,3 +88,11 @@ export function monthGrid(year: number, month: number, firstDayOfWeek: number): 
   }
   return weeks;
 }
+
+/** The same day of the month `months` later (or earlier), pulled back to the month's last day when it has fewer days. */
+export function addMonths(date: PlainDate, months: number): PlainDate {
+  const index = date.year * 12 + (date.month - 1) + months;
+  const year = Math.floor(index / 12);
+  const month = (((index % 12) + 12) % 12) + 1;
+  return { year, month, day: Math.min(date.day, daysInMonth(year, month)) };
+}
