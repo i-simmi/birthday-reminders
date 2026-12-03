@@ -1011,3 +1011,44 @@
   background: var(--sunken);
   font-size: 0.9rem;
 }
+
+/* Reminders */
+
+.callout {
+  padding: var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--sunken);
+}
+
+.callout h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.callout ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.reminder-status {
+  font-weight: 600;
+}
+
+.nudge {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-m);
+  color: var(--ink-muted);
+}
+
+.nudge .icon {
+  margin-top: 3px;
+}

@@ -11,6 +11,7 @@ import { EmptyState } from "../components/EmptyState.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Welcome } from "../components/Welcome.tsx";
 import { formatDaysUntil, formatLongDate, formatTurning } from "../people/format.ts";
+import { notificationState } from "../reminders/support.ts";
 
 const COMING_UP_DAYS = 30;
 const COMING_UP_ROWS = 5;
@@ -110,6 +111,16 @@ export function TodayView() {
               >
                 <Icon name="sparkles" size={16} /> Celebrate again
               </button>
+            </p>
+          )}
+
+          {!settings.remindersOn && notificationState() !== "unsupported" && (
+            <p className="nudge">
+              <Icon name="bell" size={18} />
+              <span>
+                Reminders are off. <Link href="/settings">Turn them on in Settings</Link>, or add birthdays to
+                your calendar from a person's page.
+              </span>
             </p>
           )}
 

@@ -3,6 +3,7 @@ import { PersonEditorProvider } from "./app/editor.tsx";
 import { Link, useRoute } from "./app/router.tsx";
 import { Shell } from "./app/Shell.tsx";
 import { ToastProvider } from "./app/toasts.tsx";
+import { useReminderChecks } from "./reminders/useReminderChecks.ts";
 import { EmptyState } from "./components/EmptyState.tsx";
 import { CalendarView } from "./views/CalendarView.tsx";
 import { PeopleView } from "./views/PeopleView.tsx";
@@ -35,6 +36,7 @@ function NotFound() {
 function CurrentView() {
   const route = useRoute();
   const { people } = useAppData();
+  useReminderChecks();
   switch (route.view) {
     case "person": {
       const person = people.find((candidate) => candidate.id === route.id);

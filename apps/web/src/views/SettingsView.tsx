@@ -12,6 +12,7 @@ import { createBackup, readBackup } from "../import/backup.ts";
 import { CsvImportDialog } from "../import/CsvImportDialog.tsx";
 import { demoPeople } from "../people/demo.ts";
 import { formatDate } from "../people/format.ts";
+import { RemindersPanel } from "../reminders/RemindersPanel.tsx";
 import { ACCENTS, type Accent, type Backup, MAX_REMIND_DAYS, type Settings } from "../people/schema.ts";
 import { resolveTheme } from "../theme/appearance.ts";
 
@@ -195,6 +196,10 @@ export function SettingsView() {
             </select>
             <p className="field__hint">You can still pick another language for a single greeting.</p>
           </div>
+        </Section>
+
+        <Section title="Reminders">
+          <RemindersPanel />
         </Section>
 
         <Section title="Reminder default">

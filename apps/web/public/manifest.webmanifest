@@ -1,0 +1,19 @@
+{
+  "name": "Birthday Reminders",
+  "short_name": "Birthdays",
+  "description": "Remember birthdays, get reminded, and write the greeting, the gift list and the card.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf6ef",
+  "theme_color": "#c2255c",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Upcoming birthdays", "url": "/upcoming" },
+    { "name": "Calendar", "url": "/calendar" }
+  ]
+}

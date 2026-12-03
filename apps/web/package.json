@@ -6,7 +6,7 @@
   "description": "React front end: the birthday list, calendar, reminders, greeting writer and card maker.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.sw.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "preview": "vite preview"

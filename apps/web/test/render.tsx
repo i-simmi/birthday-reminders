@@ -16,9 +16,10 @@ export const NOW = new Date(2026, 11, 4, 12, 0, 0);
  */
 export async function renderApp(
   path: string,
-  seed: { people?: Person[]; settings?: Partial<Settings>; now?: Date } = {},
+  seed: { people?: Person[]; settings?: Partial<Settings>; now?: Date; databaseName?: string } = {},
 ) {
-  const databaseName = freshDatabaseName();
+  // Passing the name of an earlier render's database plays the part of the same visitor coming back.
+  const databaseName = seed.databaseName ?? freshDatabaseName();
   const store = await openStore(databaseName);
   if (seed.people) await store.addPeople(seed.people);
   if (seed.settings) await store.saveSettings({ ...DEFAULT_SETTINGS, ...seed.settings });

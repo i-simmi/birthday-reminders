@@ -22,6 +22,8 @@ export interface AppData {
   importPeople: (people: Person[], mode: "merge" | "replace") => Promise<void>;
   updateSettings: (patch: Partial<Settings>) => Promise<void>;
   deleteEverything: () => Promise<void>;
+  /** The keys of reminders already shown, kept in the database so a reload does not repeat them. */
+  reminderLog: { load: () => Promise<Set<string>>; mark: (keys: string[]) => Promise<void> };
 }
 
 const DataContext = createContext<AppData | null>(null);
@@ -121,6 +123,10 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
         await store().deleteEverything();
         setPeople([]);
         setSettings(DEFAULT_SETTINGS);
+      },
+      reminderLog: {
+        load: () => store().loadSentReminders(),
+        mark: (keys) => store().markRemindersSent(keys),
       },
     }),
     [store],

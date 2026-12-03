@@ -14,7 +14,8 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "icons": "node scripts/make-icons.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

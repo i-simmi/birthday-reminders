@@ -1,0 +1,6 @@
+{
+  // The scripts and end-to-end tests at the top level. Each package has its own tsconfig.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["scripts", "e2e", "playwright.config.ts"]
+}
