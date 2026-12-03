@@ -1,0 +1,22 @@
+{
+  "name": "@birthday/offline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The stand-in for the model: greeting templates in four languages and rule-based gift ideas.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@birthday/dates": "workspace:*",
+    "@birthday/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
