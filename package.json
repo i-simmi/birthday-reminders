@@ -12,10 +12,11 @@
     "dev": "pnpm --parallel --filter @birthday/api --filter @birthday/web dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.json --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "icons": "node scripts/make-icons.ts"
+    "icons": "node scripts/make-icons.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

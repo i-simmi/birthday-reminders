@@ -18,9 +18,9 @@ describe("Calendar", () => {
     await renderApp("/calendar", { people });
     expect(await screen.findByRole("grid", { name: "December 2026" })).toBeTruthy();
     const todayCell = screen.getByRole("gridcell", { selected: true });
-    expect(within(todayCell).getByRole("button").getAttribute("aria-label")).toBe(
-      "Friday, 4 December, today, 2 birthdays: Hana, Mira",
-    );
+    expect(
+      within(todayCell).getByRole("button", { name: "Friday, 4 December, today, 2 birthdays: Hana, Mira" }),
+    ).toBeTruthy();
     const panel = within(screen.getByRole("region", { name: "Friday, 4 December" }));
     expect(panel.getAllByRole("link").map((link) => link.textContent)).toEqual(["Hana", "Mira"]);
     expect(panel.getByText("turns 30")).toBeTruthy();

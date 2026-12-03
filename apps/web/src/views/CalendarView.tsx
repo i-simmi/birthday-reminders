@@ -160,13 +160,16 @@ export function CalendarView() {
                       data-outside={date.month !== cursor.month}
                       data-today={isSameDate(date, today)}
                       tabIndex={isCursor ? 0 : -1}
-                      aria-label={label}
                       onClick={() => {
                         moveTo(date);
                       }}
                     >
-                      <span className="calendar__number">{date.day}</span>
-                      <span className="calendar__faces">
+                      {/* The name is the full sentence; the number and the faces are for the eye only. */}
+                      <span className="visually-hidden">{label}</span>
+                      <span className="calendar__number" aria-hidden="true">
+                        {date.day}
+                      </span>
+                      <span className="calendar__faces" aria-hidden="true">
                         {here.slice(0, MAX_FACES).map((person) => (
                           <Avatar key={person.id} name={person.name} avatar={person.avatar} size={26} />
                         ))}

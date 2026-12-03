@@ -41,14 +41,16 @@ const byName = (people: Person[]) =>
 type LoadState = { status: "loading" } | { status: "ready" } | { status: "failed" };
 
 /**
- * Loads people and settings from IndexedDB and keeps React state and the database in step: every
- * action writes to the database first and updates the screen only after the write succeeded.
+ * Loads people and settings from IndexedDB and keeps React state and the database in step. Changes
+ * to people are written first and shown once the write succeeded; settings are shown at once.
  */
 export function AppDataProvider({ databaseName, children }: { databaseName?: string; children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [people, setPeople] = useState<Person[]>([]);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const storeRef = useRef<Store | null>(null);
+  // The latest settings, readable from the actions below without making them depend on the state.
+  const settingsRef = useRef(settings);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,6 +62,7 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
         if (cancelled) return;
         storeRef.current = store;
         setPeople(byName(storedPeople));
+        settingsRef.current = storedSettings;
         setSettings(storedSettings);
         setState({ status: "ready" });
       })
@@ -115,13 +118,17 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
         setPeople(byName(await store().listPeople()));
       },
       async updateSettings(patch) {
-        const next = { ...(await store().loadSettings()), ...patch };
-        await store().saveSettings(next);
+        // Settings change on screen at once and are saved behind it: a radio button that waits for
+        // the database before it looks selected feels broken.
+        const next = { ...settingsRef.current, ...patch };
+        settingsRef.current = next;
         setSettings(next);
+        await store().saveSettings(next);
       },
       async deleteEverything() {
         await store().deleteEverything();
         setPeople([]);
+        settingsRef.current = DEFAULT_SETTINGS;
         setSettings(DEFAULT_SETTINGS);
       },
       reminderLog: {
