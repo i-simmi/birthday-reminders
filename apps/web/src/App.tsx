@@ -6,6 +6,8 @@ import { ToastProvider } from "./app/toasts.tsx";
 import { EmptyState } from "./components/EmptyState.tsx";
 import { PeopleView } from "./views/PeopleView.tsx";
 import { PersonView } from "./views/PersonView.tsx";
+import { TodayView } from "./views/TodayView.tsx";
+import { UpcomingView } from "./views/UpcomingView.tsx";
 
 function NotFound() {
   return (
@@ -42,6 +44,17 @@ function CurrentView() {
       );
     }
     case "today":
+      return (
+        <Shell title="Today">
+          <TodayView />
+        </Shell>
+      );
+    case "upcoming":
+      return (
+        <Shell title="Upcoming">
+          <UpcomingView />
+        </Shell>
+      );
     case "people":
       return (
         <Shell title="All people">

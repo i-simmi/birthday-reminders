@@ -498,3 +498,232 @@
   background: var(--accent);
   color: var(--on-accent);
 }
+
+/* Today */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+.heroes {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow);
+  animation: hero-in 600ms var(--ease-out) both;
+}
+
+/* Paper sprinkles that do not move: the decoration people get when motion is switched off. */
+.hero__sprinkles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--accent) 0 4px, transparent 5px),
+    radial-gradient(circle at 88% 26%, #f2c14e 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 82%, var(--accent) 0 3px, transparent 4px),
+    radial-gradient(circle at 94% 68%, #5fd4b0 0 4px, transparent 5px),
+    radial-gradient(circle at 58% 12%, #8ab4ff 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 90%, #f2c14e 0 4px, transparent 5px),
+    radial-gradient(circle at 4% 62%, #c0a6ff 0 4px, transparent 5px);
+  pointer-events: none;
+}
+
+.hero > :not(.hero__sprinkles) {
+  position: relative;
+}
+
+.hero .avatar {
+  box-shadow:
+    0 0 0 5px var(--surface),
+    var(--shadow);
+}
+
+.hero__text {
+  display: grid;
+  gap: var(--space-3);
+  flex: 1 1 18rem;
+}
+
+.hero__text h2 {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem);
+}
+
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.hero__eyebrow .chip {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+}
+
+.celebrate-again {
+  margin-top: var(--space-2);
+  text-align: right;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.month-heading {
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  transition:
+    transform var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+}
+
+.row:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow);
+}
+
+.row__main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.row__name {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row__name:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.row__when {
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .row .avatar,
+  .row .chip--milestone {
+    display: none;
+  }
+
+  .hero {
+    padding: var(--space-5);
+  }
+}
+
+/* Upcoming */
+
+.next-up {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow);
+}
+
+.next-up__text {
+  flex: 1 1 12rem;
+}
+
+.countdown {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.countdown__unit {
+  display: grid;
+  justify-items: center;
+  min-width: 4rem;
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.countdown__value {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.countdown__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 520px) {
+  .countdown__unit {
+    min-width: 3.4rem;
+  }
+}

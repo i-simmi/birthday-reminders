@@ -32,6 +32,10 @@ export function useAppData(): AppData {
   return data;
 }
 
+// The list is kept in name order, so two people with the same birthday always appear in the same order.
+const byName = (people: Person[]) =>
+  [...people].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+
 type LoadState = { status: "loading" } | { status: "ready" } | { status: "failed" };
 
 /**
@@ -53,7 +57,7 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
         const [storedPeople, storedSettings] = await Promise.all([store.listPeople(), store.loadSettings()]);
         if (cancelled) return;
         storeRef.current = store;
-        setPeople(storedPeople);
+        setPeople(byName(storedPeople));
         setSettings(storedSettings);
         setState({ status: "ready" });
       })
@@ -96,7 +100,7 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
           createdAt: existing?.createdAt ?? Date.now(),
         };
         await store().savePerson(person);
-        setPeople((current) => [...current.filter((p) => p.id !== person.id), person]);
+        setPeople((current) => byName([...current.filter((p) => p.id !== person.id), person]));
         return person;
       },
       async removePerson(id) {
@@ -106,7 +110,7 @@ export function AppDataProvider({ databaseName, children }: { databaseName?: str
       async importPeople(incoming, mode) {
         if (mode === "replace") await store().replacePeople(incoming);
         else await store().addPeople(incoming);
-        setPeople(await store().listPeople());
+        setPeople(byName(await store().listPeople()));
       },
       async updateSettings(patch) {
         const next = { ...(await store().loadSettings()), ...patch };

@@ -7,14 +7,14 @@ import { useToast } from "../app/toasts.tsx";
 import { ConfirmDialog } from "../components/Dialog.tsx";
 import { EmptyState } from "../components/EmptyState.tsx";
 import { Icon } from "../components/Icon.tsx";
-import { demoPeople } from "../people/demo.ts";
+import { Welcome } from "../components/Welcome.tsx";
 import { PersonCard } from "../people/PersonCard.tsx";
 import { RELATIONSHIP_LABELS } from "../people/PersonForm.tsx";
 import { SORTS, SORT_LABELS, type Sort, allTags, filterPeople, sortPeople } from "../people/query.ts";
 import type { Person } from "../people/schema.ts";
 
 export function PeopleView() {
-  const { people, settings, importPeople, removePerson } = useAppData();
+  const { people, settings, removePerson } = useAppData();
   const today = useToday();
   const editor = usePersonEditor();
   const toast = useToast();
@@ -39,11 +39,6 @@ export function PeopleView() {
     [people, search, relationship, activeTag, sort, today, settings.leapDayRule],
   );
 
-  const loadDemo = async () => {
-    await importPeople(demoPeople(today), "merge");
-    toast("Demo people loaded");
-  };
-
   return (
     <>
       <header className="view-header">
@@ -60,34 +55,7 @@ export function PeopleView() {
       </header>
 
       {people.length === 0 ? (
-        <EmptyState
-          art="balloons"
-          title="Your list is empty"
-          actions={
-            <>
-              <button
-                type="button"
-                className="btn btn--primary"
-                onClick={() => {
-                  editor.open();
-                }}
-              >
-                <Icon name="plus" /> Add your first person
-              </button>
-              <button
-                type="button"
-                className="btn"
-                onClick={() => {
-                  void loadDemo();
-                }}
-              >
-                Load demo people
-              </button>
-            </>
-          }
-        >
-          Add the people whose birthdays you want to remember, or load a made-up list to look around first.
-        </EmptyState>
+        <Welcome />
       ) : (
         <>
           <div className="toolbar" role="search">

@@ -1,11 +1,15 @@
 import "fake-indexeddb/auto";
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
+import { media } from "./media.ts";
 
 // jsdom has no layout, so it lacks matchMedia, and its <dialog> has no modal behaviour.
 window.matchMedia = (query: string) =>
   ({
-    matches: false,
+    get matches() {
+      if (query.includes("prefers-reduced-motion")) return media.reducedMotion;
+      return query.includes("prefers-color-scheme: dark") && media.dark;
+    },
     media: query,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
@@ -20,5 +24,11 @@ HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
 
 afterEach(() => {
   cleanup();
+  media.reducedMotion = false;
+  media.dark = false;
   window.history.replaceState(null, "", "/");
 });
+
+// jsdom has no canvas. Returning null (what a browser does when a context is unavailable) keeps
+// the drawing code on its "nothing to draw on" path without jsdom's not-implemented warning.
+HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
