@@ -1,0 +1,321 @@
+/* App frame */
+
+.shell {
+  --nav-height: 64px;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+}
+
+.shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: rotate(-6deg);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  padding: 6px var(--space-2) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.nav__link {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 56px;
+  border-radius: var(--radius-m);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--duration),
+    color var(--duration);
+}
+
+.nav__link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.shell__add span {
+  display: none;
+}
+
+.shell__add {
+  padding: 0;
+  width: 44px;
+}
+
+.shell__main {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: var(--space-4);
+  view-transition-name: main;
+}
+
+@media (min-width: 900px) {
+  .shell {
+    --nav-height: 0px;
+    display: grid;
+    grid-template-columns: 15.5rem 1fr;
+    padding-bottom: 0;
+  }
+
+  .shell__bar {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-5);
+    height: 100dvh;
+    padding: var(--space-5) var(--space-4);
+    border-right: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+
+  .nav {
+    position: static;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-1);
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    flex: none;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-size: 0.95rem;
+  }
+
+  .nav__link:hover {
+    background: var(--sunken);
+    color: var(--ink);
+  }
+
+  .nav__link[aria-current="page"]:hover {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .shell__add {
+    order: 3;
+    width: auto;
+    padding: 0 var(--space-4);
+  }
+
+  .shell__add span {
+    display: inline;
+  }
+
+  .shell__main {
+    padding: var(--space-6) var(--space-6) var(--space-7);
+  }
+}
+
+/* The new page slides up a little as it fades in; the old one just fades. */
+::view-transition-old(main) {
+  animation: 120ms ease-out both fade-out;
+}
+
+::view-transition-new(main) {
+  animation: 260ms var(--ease-out) both rise-in;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* People */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 16rem;
+  color: var(--ink-muted);
+}
+
+.search .icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search input {
+  padding-left: 2.6rem !important;
+  border-radius: var(--radius-pill) !important;
+  color: var(--ink);
+}
+
+.toolbar__select {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 9rem;
+  max-width: 14rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.toolbar__select select {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-4);
+}
+
+.flip {
+  display: grid;
+  perspective: 1200px;
+}
+
+.flip__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  transition: transform 520ms var(--ease-out);
+}
+
+.flip__face--back {
+  transform: rotateY(180deg);
+}
+
+.flip[data-flipped="true"] .flip__face {
+  transform: rotateY(-180deg);
+}
+
+.flip[data-flipped="true"] .flip__face--back {
+  transform: rotateY(0);
+}
+
+/* Without motion the faces swap in place instead of turning. */
+@media (prefers-reduced-motion: reduce) {
+  .flip__face,
+  .flip[data-flipped="true"] .flip__face--back {
+    transform: none;
+  }
+
+  .flip[data-flipped="false"] .flip__face--back,
+  .flip[data-flipped="true"] .flip__face:not(.flip__face--back) {
+    visibility: hidden;
+  }
+}
+
+.person-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.person-card__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.person-card__next strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.person-card__notes {
+  white-space: pre-wrap;
+}
+
+.person-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+}
+
+.person-card__actions .btn {
+  margin-right: auto;
+}
+
+.form__avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}

@@ -1,26 +1,59 @@
-import { useState } from "react";
-import data from "./data.ts";
-import List from "./List.tsx";
+import { AppDataProvider } from "./app/data.tsx";
+import { PersonEditorProvider } from "./app/editor.tsx";
+import { Link, useRoute } from "./app/router.tsx";
+import { Shell } from "./app/Shell.tsx";
+import { ToastProvider } from "./app/toasts.tsx";
+import { EmptyState } from "./components/EmptyState.tsx";
+import { PeopleView } from "./views/PeopleView.tsx";
 
-function App() {
-  const [people, setPeople] = useState(data);
+function NotFound() {
   return (
-    <main>
-      <section className="container">
-        <h3>{people.length} birthdays today</h3>
-        <List people={people} />
-        <button
-          type="button"
-          onClick={() => {
-            setPeople([]);
-          }}
-          className="btn btn-block"
-        >
-          Clear all
-        </button>
-      </section>
-    </main>
+    <>
+      <h1 tabIndex={-1} className="visually-hidden">
+        Page not found
+      </h1>
+      <EmptyState
+        art="search"
+        title="There is no page here"
+        actions={
+          <Link href="/" className="btn btn--primary">
+            Go to Today
+          </Link>
+        }
+      >
+        The address may be mistyped, or the person it pointed to was removed.
+      </EmptyState>
+    </>
   );
 }
 
-export default App;
+function CurrentView() {
+  const route = useRoute();
+  switch (route.view) {
+    case "today":
+    case "people":
+      return (
+        <Shell title="All people">
+          <PeopleView />
+        </Shell>
+      );
+    default:
+      return (
+        <Shell title="Page not found">
+          <NotFound />
+        </Shell>
+      );
+  }
+}
+
+export default function App({ databaseName }: { databaseName?: string }) {
+  return (
+    <ToastProvider>
+      <AppDataProvider {...(databaseName === undefined ? {} : { databaseName })}>
+        <PersonEditorProvider>
+          <CurrentView />
+        </PersonEditorProvider>
+      </AppDataProvider>
+    </ToastProvider>
+  );
+}

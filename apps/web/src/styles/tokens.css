@@ -1,0 +1,156 @@
+/*
+ * Colour tokens. Every pair that carries text or marks a control is checked for WCAG AA contrast by
+ * test/contrast.test.ts, which reads this file, so a new colour cannot be added without being checked.
+ */
+
+:root {
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 220ms;
+
+  /* Initials avatars keep the same pastel pairs in both themes. */
+  --avatar-rose-bg: #ffd6e0;
+  --avatar-rose-ink: #7a1136;
+  --avatar-amber-bg: #ffe2b8;
+  --avatar-amber-ink: #6b3a00;
+  --avatar-lime-bg: #ddf0b4;
+  --avatar-lime-ink: #33500a;
+  --avatar-teal-bg: #c4eee6;
+  --avatar-teal-ink: #0b4f45;
+  --avatar-sky-bg: #cde5ff;
+  --avatar-sky-ink: #0b3f78;
+  --avatar-violet-bg: #e3d8ff;
+  --avatar-violet-ink: #3f2391;
+  --avatar-slate-bg: #dde1ea;
+  --avatar-slate-ink: #2e3648;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbf6ef;
+  --surface: #ffffff;
+  --sunken: #f3ebdf;
+  --ink: #1f1a2e;
+  --ink-muted: #5b556b;
+  --line: #e6dccd;
+  --line-strong: #8a8296;
+  --danger: #b3261e;
+  --milestone-bg: #fbe7a8;
+  --milestone-ink: #5c4300;
+  --shadow: 0 1px 2px rgb(31 26 46 / 6%), 0 8px 24px rgb(31 26 46 / 8%);
+  --shadow-lift: 0 2px 4px rgb(31 26 46 / 8%), 0 18px 40px rgb(31 26 46 / 14%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14111b;
+  --surface: #1e1a28;
+  --sunken: #0e0c13;
+  --ink: #f5f0ea;
+  --ink-muted: #b8b1c6;
+  --line: #332d41;
+  --line-strong: #7f788f;
+  --danger: #ffb4ab;
+  --milestone-bg: #3a2e0c;
+  --milestone-ink: #fbe7a8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 40px rgb(0 0 0 / 50%);
+}
+
+/* accent: a solid fill; on-accent: text on that fill; accent-text: accent-coloured text on the page;
+   accent-soft: a tinted background that normal text sits on. */
+
+[data-theme="light"][data-accent="raspberry"] {
+  --accent: #c2255c;
+  --on-accent: #ffffff;
+  --accent-text: #b01e52;
+  --accent-soft: #fbe4ec;
+}
+[data-theme="dark"][data-accent="raspberry"] {
+  --accent: #ff8fb1;
+  --on-accent: #3d0a1e;
+  --accent-text: #ff9dba;
+  --accent-soft: #3a1826;
+}
+
+[data-theme="light"][data-accent="tangerine"] {
+  --accent: #c2410c;
+  --on-accent: #ffffff;
+  --accent-text: #ad3a0a;
+  --accent-soft: #fce6da;
+}
+[data-theme="dark"][data-accent="tangerine"] {
+  --accent: #ffa26b;
+  --on-accent: #3a1500;
+  --accent-text: #ffad7d;
+  --accent-soft: #3a2014;
+}
+
+[data-theme="light"][data-accent="gold"] {
+  --accent: #8a6100;
+  --on-accent: #ffffff;
+  --accent-text: #7c5700;
+  --accent-soft: #f8ebc8;
+}
+[data-theme="dark"][data-accent="gold"] {
+  --accent: #f2c14e;
+  --on-accent: #2e2000;
+  --accent-text: #f2c14e;
+  --accent-soft: #342a12;
+}
+
+[data-theme="light"][data-accent="emerald"] {
+  --accent: #0f7b5f;
+  --on-accent: #ffffff;
+  --accent-text: #0c6e55;
+  --accent-soft: #ddf3eb;
+}
+[data-theme="dark"][data-accent="emerald"] {
+  --accent: #5fd4b0;
+  --on-accent: #00291e;
+  --accent-text: #6fdcba;
+  --accent-soft: #12302a;
+}
+
+[data-theme="light"][data-accent="ocean"] {
+  --accent: #1d5fd1;
+  --on-accent: #ffffff;
+  --accent-text: #1a56be;
+  --accent-soft: #e1ebfc;
+}
+[data-theme="dark"][data-accent="ocean"] {
+  --accent: #8ab4ff;
+  --on-accent: #06224f;
+  --accent-text: #9cc0ff;
+  --accent-soft: #17263f;
+}
+
+[data-theme="light"][data-accent="violet"] {
+  --accent: #6d3fd4;
+  --on-accent: #ffffff;
+  --accent-text: #6337c6;
+  --accent-soft: #ece4fb;
+}
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #c0a6ff;
+  --on-accent: #24105a;
+  --accent-text: #c9b3ff;
+  --accent-soft: #2a1f45;
+}
