@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
+
+      - run: pnpm build
+
+      - name: Diagrams are up to date
+        run: pnpm diagrams:check
+
+      - name: Install the browser for the end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests
+        run: pnpm e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 7
+
+  image:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t birthday-reminders:ci .
+
+      - name: Run it and check the health endpoint and the page
+        run: |
+          docker run -d --name birthday-reminders -p 8787:8787 birthday-reminders:ci
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8787/api/health; then
+              echo
+              curl -fsS http://127.0.0.1:8787/ | grep -q "<title>Birthday Reminders</title>"
+              curl -fsSI http://127.0.0.1:8787/sw.js | grep -qi "cache-control: no-cache"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs birthday-reminders
+          exit 1

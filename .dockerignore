@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+.git
+.github
+docs
+tools
+e2e
+scripts
+public
+coverage
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
