@@ -16,6 +16,7 @@ import { useToast } from "../app/toasts.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Segmented } from "../components/Segmented.tsx";
 import type { Person } from "../people/schema.ts";
+import { ReadAloud } from "../speech/ReadAloud.tsx";
 import { type GreetingAnswer, type Provenance, WriterInputError, writeGreetings } from "./api.ts";
 import { ProvenanceNote } from "./Provenance.tsx";
 
@@ -330,6 +331,8 @@ export function GreetingWriter({
                 <Icon name="image" /> Put it on a card
               </Link>
             </div>
+
+            <ReadAloud text={text} language={written.language} />
           </>
         )}
       </div>

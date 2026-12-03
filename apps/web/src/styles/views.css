@@ -1246,3 +1246,70 @@
     justify-self: start;
   }
 }
+
+/* Read aloud */
+
+.read-aloud {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.read-aloud h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.read-aloud__text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.read-aloud__text mark {
+  padding: 2px 3px;
+  margin: 0 -3px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.read-aloud__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.read-aloud__voice,
+.read-aloud__slider {
+  display: grid;
+  gap: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.read-aloud__voice {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+.read-aloud__voice select {
+  font-weight: 400;
+}
+
+.read-aloud__slider input {
+  width: 9rem;
+  height: 44px;
+  accent-color: var(--accent);
+}
+
+.read-aloud__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
