@@ -32,3 +32,6 @@ afterEach(() => {
 // jsdom has no canvas. Returning null (what a browser does when a context is unavailable) keeps
 // the drawing code on its "nothing to draw on" path without jsdom's not-implemented warning.
 HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
+
+// jsdom has no font loading API; the card maker waits on it before its first drawing.
+Object.defineProperty(document, "fonts", { value: { load: () => Promise.resolve([]) }, configurable: true });

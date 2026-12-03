@@ -5,6 +5,7 @@ import { usePersonEditor } from "../app/editor.tsx";
 import { Link, type PersonTab, navigate, personPath } from "../app/router.tsx";
 import { useToast } from "../app/toasts.tsx";
 import { downloadCalendar } from "../calendar/export.ts";
+import { CardMaker } from "../card/CardMaker.tsx";
 import { Avatar } from "../components/Avatar.tsx";
 import { ConfirmDialog } from "../components/Dialog.tsx";
 import { Icon } from "../components/Icon.tsx";
@@ -14,11 +15,12 @@ import { describeNext } from "../people/PersonCard.tsx";
 import { RELATIONSHIP_LABELS } from "../people/PersonForm.tsx";
 import type { Person } from "../people/schema.ts";
 import { GiftIdeas } from "../writer/GiftIdeas.tsx";
-import { type ChosenGreeting, GreetingWriter } from "../writer/GreetingWriter.tsx";
+import { type ChosenGreeting, GreetingWriter, greetingName } from "../writer/GreetingWriter.tsx";
 
 const TABS: readonly TabItem<PersonTab>[] = [
   { id: "greeting", label: "Greeting", icon: "sparkles" },
   { id: "gifts", label: "Gift ideas", icon: "gift" },
+  { id: "card", label: "Card", icon: "image" },
 ];
 
 export function PersonView({ person, tab }: { person: Person; tab: PersonTab }) {
@@ -129,15 +131,17 @@ export function PersonView({ person, tab }: { person: Person; tab: PersonTab }) 
       <Tabs
         label={`Tools for ${person.name}'s birthday`}
         tabs={TABS}
-        active={TABS.some((item) => item.id === tab) ? tab : "greeting"}
+        active={tab}
         onChange={(next) => {
           navigate(personPath(person.id, next), { replace: true });
         }}
       >
-        {tab === "gifts" ? (
-          <GiftIdeas person={person} turning={next.turning} />
-        ) : (
+        {tab === "greeting" && (
           <GreetingWriter person={person} turning={next.turning} chosen={greeting} onChoose={setGreeting} />
+        )}
+        {tab === "gifts" && <GiftIdeas person={person} turning={next.turning} />}
+        {tab === "card" && (
+          <CardMaker person={person} greeting={greeting?.text} name={greetingName(person.name)} />
         )}
       </Tabs>
 
