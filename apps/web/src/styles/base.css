@@ -641,3 +641,21 @@ textarea {
     animation: none !important;
   }
 }
+
+.input--medium {
+  max-width: 16rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}

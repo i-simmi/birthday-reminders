@@ -7,6 +7,7 @@ import { EmptyState } from "./components/EmptyState.tsx";
 import { CalendarView } from "./views/CalendarView.tsx";
 import { PeopleView } from "./views/PeopleView.tsx";
 import { PersonView } from "./views/PersonView.tsx";
+import { SettingsView } from "./views/SettingsView.tsx";
 import { TodayView } from "./views/TodayView.tsx";
 import { UpcomingView } from "./views/UpcomingView.tsx";
 
@@ -66,6 +67,12 @@ function CurrentView() {
       return (
         <Shell title="All people">
           <PeopleView />
+        </Shell>
+      );
+    case "settings":
+      return (
+        <Shell title="Settings">
+          <SettingsView />
         </Shell>
       );
     default:
