@@ -43,7 +43,7 @@ function CurrentView() {
       if (!person) break;
       return (
         <Shell title={person.name}>
-          <PersonView person={person} />
+          <PersonView key={person.id} person={person} tab={route.tab} />
         </Shell>
       );
     }

@@ -2,24 +2,33 @@ import { useState } from "react";
 import { useClock, useToday } from "../app/clock.tsx";
 import { useAppData } from "../app/data.tsx";
 import { usePersonEditor } from "../app/editor.tsx";
-import { Link, navigate } from "../app/router.tsx";
+import { Link, type PersonTab, navigate, personPath } from "../app/router.tsx";
 import { useToast } from "../app/toasts.tsx";
 import { downloadCalendar } from "../calendar/export.ts";
 import { Avatar } from "../components/Avatar.tsx";
 import { ConfirmDialog } from "../components/Dialog.tsx";
 import { Icon } from "../components/Icon.tsx";
+import { type TabItem, Tabs } from "../components/Tabs.tsx";
 import { formatBirthday, formatDaysUntil, formatLongDate, formatTurning } from "../people/format.ts";
 import { describeNext } from "../people/PersonCard.tsx";
 import { RELATIONSHIP_LABELS } from "../people/PersonForm.tsx";
 import type { Person } from "../people/schema.ts";
+import { GiftIdeas } from "../writer/GiftIdeas.tsx";
+import { type ChosenGreeting, GreetingWriter } from "../writer/GreetingWriter.tsx";
 
-export function PersonView({ person }: { person: Person }) {
+const TABS: readonly TabItem<PersonTab>[] = [
+  { id: "greeting", label: "Greeting", icon: "sparkles" },
+  { id: "gifts", label: "Gift ideas", icon: "gift" },
+];
+
+export function PersonView({ person, tab }: { person: Person; tab: PersonTab }) {
   const { settings, removePerson } = useAppData();
   const today = useToday();
   const now = useClock();
   const editor = usePersonEditor();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
+  const [greeting, setGreeting] = useState<ChosenGreeting | null>(null);
 
   const next = describeNext(person, today, settings.leapDayRule);
   const turning = formatTurning(next.turning);
@@ -116,6 +125,21 @@ export function PersonView({ person }: { person: Person }) {
           </p>
         </div>
       </section>
+
+      <Tabs
+        label={`Tools for ${person.name}'s birthday`}
+        tabs={TABS}
+        active={TABS.some((item) => item.id === tab) ? tab : "greeting"}
+        onChange={(next) => {
+          navigate(personPath(person.id, next), { replace: true });
+        }}
+      >
+        {tab === "gifts" ? (
+          <GiftIdeas person={person} turning={next.turning} />
+        ) : (
+          <GreetingWriter person={person} turning={next.turning} chosen={greeting} onChoose={setGreeting} />
+        )}
+      </Tabs>
 
       {confirming && (
         <ConfirmDialog
