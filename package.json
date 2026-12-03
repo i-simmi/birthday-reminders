@@ -17,6 +17,7 @@
     "format": "prettier --write .",
     "icons": "node scripts/make-icons.ts",
     "e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.ts",
     "diagrams": "python tools/diagrams/render.py",
     "diagrams:check": "python tools/diagrams/render.py --check"
   },
